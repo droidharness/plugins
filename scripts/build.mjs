@@ -463,7 +463,10 @@ function signSource() {
   feed.public_key = pubDer.toString('base64');
   feed.key_fingerprint = `sha256:${sha256(pubDer)}`;
 
-  const payload = Buffer.from(canonical(feed), 'utf8');
+  // 签名对象是"去掉 signed 之后的结构"（source.schema.json 口径）；
+  // 夹带 signed 会让客户端重算的字节永远对不上。
+  const { signed: _unsignedPlaceholder, ...toBeSigned } = feed;
+  const payload = Buffer.from(canonical(toBeSigned), 'utf8');
   const signature = crypto.sign(null, payload, key);
   const signed = { ...feed, signed: { algorithm: 'ed25519', signature: signature.toString('base64') } };
 
