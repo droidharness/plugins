@@ -59,9 +59,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          files=(dist/artifacts/*.zip dist/source-public.pem)
-          [ -f dist/source.json ] && files+=(dist/source.json)
-          [ -f dist/source.json.unsigned ] && files+=(dist/source.json.unsigned)
+          files=(dist/artifacts/*.zip)
+          for f in dist/source.json dist/source.json.unsigned dist/source-public.pem; do
+            [ -f "$f" ] && files+=("$f")
+          done
+
+          if [ ! -f dist/source.json ]; then
+            echo "::warning::清单未签名（没配 SOURCE_KEY_PEM），客户端不会订阅这个源"
+          fi
 
           gh release create "$GITHUB_REF_NAME" "${files[@]}" \
             --title "$GITHUB_REF_NAME" \
