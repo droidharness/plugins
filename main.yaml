@@ -1,0 +1,172 @@
+# 官方源的清单。
+#
+#   source:  手写。构建不会碰这一段。
+#   skills:  由 scripts/build.sh 扫描 src/*/index.js 的 meta 重新生成。
+#            **不要手改**——下次构建会覆盖；要改就改插件里的 meta。
+#
+# 签名的机器可读对象是构建产物 dist/source.json
+# （定义见 ../protocol/schemas/source.schema.json），这份 yaml 是它的可编辑形态。
+
+source:
+  id: official
+  name: DroidHarness 官方源
+  desc: 随客户端预置订阅的官方 skill：单位换算、文本工具、日期时间。
+  version: 1.0.0
+  author: DroidHarness
+  license: Apache-2.0
+
+  # 制品地址不写在这里：构建时由「仓库 + git tag」推出来
+  #   https://github.com/<owner>/<repo>/releases/download/<tag>/<file>
+  # 本地没打 tag 时清单里的 url 是相对路径 artifacts/…，发布后才是绝对地址。
+
+  # 这些命名空间归本源的公钥所有；包里出现别的前缀要被客户端拒（E_NAMESPACE_VIOLATION）。
+  namespaces: [ tools, author ]
+
+  # 包没写 engine 时用的运行时。引擎是可执行内容，只能随 APK 发布，
+  # 这里只声明"要什么"，不提供下载。
+  runtime:
+    engine: quickjs
+    abi: 1
+    version: ">=0.10.1" # 客户端内置 QuickJS-ng 的版本
+    mediation: in-process # 编在客户端进程里，没有 seccomp / Landlock 那层
+    min_client: 1.0.0
+
+skills:
+  - id: author/clock
+    version: 1.0.0
+    name: 设备时间
+    description: 返回设备当前时间、内核版本，并回显给定文本。用于「现在几点」「这台机器是什么设备」。
+    kind: plugin
+    packaging: bundle
+    engine:
+      name: quickjs
+      version: ">=0.10.1"
+      abi: 1
+      features: []
+    mediation: in-process
+    min_client: 1.0.0
+    package_sha256: 057e83009b185d20295de459de6ebcf4cbe66797732ce1b7100ce19c5f8cb570
+    size: 2170
+    files:
+      - path: SKILL.md
+        sha256: 55b7cb5438918973beb9ad159e926bb274701f84694eac3355ca81e461095485
+        size: 547
+      - path: main.js
+        sha256: fee62d5ff2a1b1f7be5cc8cc94d0b2fa218824815994a46bc4f94e259e241b42
+        size: 1273
+    url: artifacts/author-clock-1.0.0.zip
+  - id: tools/datetime-diff
+    version: 1.0.0
+    name: 时间差
+    description: 计算两个时间点之间的差（天/时/分/秒）。用于「从某天到现在过了多久」「两个日期差几天」。
+    kind: plugin
+    packaging: bundle
+    engine:
+      name: quickjs
+      version: ">=0.10.1"
+      abi: 1
+      features: []
+    mediation: in-process
+    min_client: 1.0.0
+    package_sha256: a0c0407ccec68c38bf90300b0189a93cf56949751d56ca7f51539621c8acc132
+    size: 2638
+    files:
+      - path: SKILL.md
+        sha256: 80205687a168e527e63f995d2e6e666798f3484f94a5f4967d87cbd8c7a6bd91
+        size: 737
+      - path: main.js
+        sha256: eceef37641d08e9b134a4ad1614ba7518f49fd50c87037d69fe92583549c1fc2
+        size: 1888
+    url: artifacts/tools-datetime-diff-1.0.0.zip
+  - id: tools/datetime-relative
+    version: 1.0.0
+    name: 相对时间
+    description: 把一个时间点说成「多久之前 / 多久之后」，相对设备当前时间。
+    kind: plugin
+    packaging: bundle
+    engine:
+      name: quickjs
+      version: ">=0.10.1"
+      abi: 1
+      features: []
+    mediation: in-process
+    min_client: 1.0.0
+    package_sha256: 6e097f35ef755138caba21602db6dafd90a34d15de3a06f897342bf59266be71
+    size: 2310
+    files:
+      - path: SKILL.md
+        sha256: 47969fb5493a4b3a0ebff540df1d9ea2129237f9450c878bb0ea8a36b48cb545
+        size: 503
+      - path: main.js
+        sha256: 9cf0b3f0333292b45eb87da31d898d3776998d6f4762cbe0ab4bfed7f0172424
+        size: 1750
+    url: artifacts/tools-datetime-relative-1.0.0.zip
+  - id: tools/text-analyze
+    version: 1.0.0
+    name: 文本分析
+    description: 统计一段文本的字符数、去空白字符数、单词数、中文字数、行数、UTF-8 字节数。
+    kind: plugin
+    packaging: bundle
+    engine:
+      name: quickjs
+      version: ">=0.10.1"
+      abi: 1
+      features: []
+    mediation: in-process
+    min_client: 1.0.0
+    package_sha256: f3e3f3ec551769921011f4f4174ea3c3017ea7f07cd0b2844582fd385d82fb9f
+    size: 2234
+    files:
+      - path: SKILL.md
+        sha256: a019d311ec8b4ea4bb7a626cc3c908ca97cd6c434b486db895e76807211af055
+        size: 553
+      - path: main.js
+        sha256: fab7bbaa55884f46067cb18df16ad196a81b0dafa7907e47c673c61e2b6baba6
+        size: 1496
+    url: artifacts/tools-text-analyze-1.0.0.zip
+  - id: tools/text-transform
+    version: 1.0.0
+    name: 文本变换
+    description: 文本变换：大小写、去首尾空白、按行去重、按行排序、反转、正则替换。
+    kind: plugin
+    packaging: bundle
+    engine:
+      name: quickjs
+      version: ">=0.10.1"
+      abi: 1
+      features: []
+    mediation: in-process
+    min_client: 1.0.0
+    package_sha256: 6f6f7002e876a777e493bbd773edad83171cb2a66cb6d5effb845204736d1357
+    size: 2511
+    files:
+      - path: SKILL.md
+        sha256: 00f2c701db62e969a3e288744f17f5f369ec8cfcfc329368837e1c1422cc87ea
+        size: 792
+      - path: main.js
+        sha256: 4a113f7a2ce9bba44a0515bced8c4c36e2e2b616f8a4f42183f33922db0162bc
+        size: 1976
+    url: artifacts/tools-text-transform-1.0.0.zip
+  - id: tools/units
+    version: 1.0.0
+    name: 单位换算
+    description: 单位换算（长度、重量、温度、数据量、时间）。例：3.5 英里等于多少公里、100°F 是多少°C。
+    kind: plugin
+    packaging: bundle
+    engine:
+      name: quickjs
+      version: ">=0.10.1"
+      abi: 1
+      features: []
+    mediation: in-process
+    min_client: 1.0.0
+    package_sha256: fd22f018a410cb34124092bab08cdae6e76529661297d80831e3abec341cfd6e
+    size: 2819
+    files:
+      - path: SKILL.md
+        sha256: 5c5c4c8870618ad5741398ac921e8b2cfb69ea642727237a0d82ff8801a2a50f
+        size: 797
+      - path: main.js
+        sha256: 7b7ecc9925c5a07f58e271a5096c1d61cba8291a9c8c5f9d0fab9afdc8499d15
+        size: 2279
+    url: artifacts/tools-units-1.0.0.zip

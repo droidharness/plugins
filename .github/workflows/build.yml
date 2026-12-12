@@ -1,0 +1,36 @@
+# 每次 push / PR：装依赖 → 构建 → 自检（清单字段、sha256、制品、冒烟）。
+# 不发布，只证明这份源码能构建出合法的包。
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 装依赖
+        run: npm ci
+
+      - name: 构建 + 自检
+        run: npm run check
+
+      - name: 留档（制品、manifest、未签名清单）
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error

@@ -1,0 +1,70 @@
+# 打 tag（v1.2.3）即发布：构建 → 自检 → 签名 → 把制品和清单挂到 Release。
+#
+# 需要两个仓库设置：
+#   Settings → Secrets and variables → Actions → New repository secret
+#     SOURCE_KEY_PEM = ed25519 私钥内容（整段 pem，含 BEGIN/END 两行）
+#   没配也能跑，但产物是未签名清单，客户端不会订阅。
+#
+# 订阅者拿到的是 Release 里的 source.json：下载后在客户端「添加源」里导入。
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 装依赖
+        run: npm ci
+
+      - name: 构建（版本取 tag，时间戳取提交时间 → 可复现）
+        env:
+          SOURCE_KEY_PEM: ${{ secrets.SOURCE_KEY_PEM }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          case "$version" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "tag 必须形如 v1.2.3，当前是 $GITHUB_REF_NAME" >&2; exit 1 ;;
+          esac
+
+          export SOURCE_VERSION="$version"
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+
+          if [ -n "${SOURCE_KEY_PEM:-}" ]; then
+            umask 077
+            printf '%s\n' "$SOURCE_KEY_PEM" > "$RUNNER_TEMP/source.pem"
+            export SOURCE_KEY="$RUNNER_TEMP/source.pem"
+          else
+            echo "::warning::没有 SOURCE_KEY_PEM，本次只出未签名清单，客户端无法订阅"
+          fi
+
+          npm run build
+          node scripts/check.mjs
+
+      - name: 发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=(dist/artifacts/*.zip dist/source-public.pem)
+          [ -f dist/source.json ] && files+=(dist/source.json)
+          [ -f dist/source.json.unsigned ] && files+=(dist/source.json.unsigned)
+
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "订阅源清单：source.json（未签名版是 source.json.unsigned）。
+          公钥在 source-public.pem，指纹是对它 DER 的 SHA-256。" \
+          || gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber

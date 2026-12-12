@@ -1,0 +1,9 @@
+# 构建产物：由 scripts/build.sh 生成
+dist/
+
+# 依赖
+node_modules/
+
+# 私钥永远不要进仓库（发布用 GitHub Secrets）
+*.pem
+!dist/source-public.pem

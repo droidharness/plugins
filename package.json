@@ -1,0 +1,15 @@
+{
+  "name": "droidharness-plugins",
+  "private": true,
+  "description": "官方 skill 插件：只写代码和参数说明，制品与订阅源自动生成",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "check": "bash scripts/build.sh && node scripts/check.mjs",
+    "sign": "bash scripts/build.sh --sign-only"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
+}
