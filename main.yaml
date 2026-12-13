@@ -33,7 +33,7 @@ source:
 
 skills:
   - id: author/clock
-    version: 1.0.0
+    version: 0.0.1
     name: 设备时间
     description: 返回设备当前时间、内核版本，并回显给定文本。用于「现在几点」「这台机器是什么设备」。
     kind: plugin
@@ -45,18 +45,18 @@ skills:
       features: []
     mediation: in-process
     min_client: 1.0.0
-    package_sha256: 057e83009b185d20295de459de6ebcf4cbe66797732ce1b7100ce19c5f8cb570
+    package_sha256: 7c6247c20cc8107d6f0ba8b55075b90d5dcce84fb5ec0b72464f72e7890d6337
     size: 2170
     files:
       - path: SKILL.md
-        sha256: 55b7cb5438918973beb9ad159e926bb274701f84694eac3355ca81e461095485
+        sha256: 7c7dee6d0fb906f90c71fcd9fb315a1fe024da072b88dee57e82e3f8e9a5dcb5
         size: 547
       - path: main.js
         sha256: fee62d5ff2a1b1f7be5cc8cc94d0b2fa218824815994a46bc4f94e259e241b42
         size: 1273
-    url: artifacts/author-clock-1.0.0.zip
+    url: https://github.com/droidharness/plugins/releases/download/v0.0.1/author-clock-0.0.1.zip
   - id: tools/datetime-diff
-    version: 1.0.0
+    version: 0.0.1
     name: 时间差
     description: 计算两个时间点之间的差（天/时/分/秒）。用于「从某天到现在过了多久」「两个日期差几天」。
     kind: plugin
@@ -68,18 +68,18 @@ skills:
       features: []
     mediation: in-process
     min_client: 1.0.0
-    package_sha256: a0c0407ccec68c38bf90300b0189a93cf56949751d56ca7f51539621c8acc132
-    size: 2638
+    package_sha256: ae303d4545ab66e30b269a15d6f05963ab28af8c4b83a54e073acfc7150c116c
+    size: 2643
     files:
       - path: SKILL.md
-        sha256: 80205687a168e527e63f995d2e6e666798f3484f94a5f4967d87cbd8c7a6bd91
+        sha256: 946c1ed0c1e83464a90ad6d4ae869e088b5fff1840b90740a4058a2c8e3f6d21
         size: 737
       - path: main.js
         sha256: eceef37641d08e9b134a4ad1614ba7518f49fd50c87037d69fe92583549c1fc2
         size: 1888
-    url: artifacts/tools-datetime-diff-1.0.0.zip
+    url: https://github.com/droidharness/plugins/releases/download/v0.0.1/tools-datetime-diff-0.0.1.zip
   - id: tools/datetime-relative
-    version: 1.0.0
+    version: 0.0.1
     name: 相对时间
     description: 把一个时间点说成「多久之前 / 多久之后」，相对设备当前时间。
     kind: plugin
@@ -91,18 +91,18 @@ skills:
       features: []
     mediation: in-process
     min_client: 1.0.0
-    package_sha256: 6e097f35ef755138caba21602db6dafd90a34d15de3a06f897342bf59266be71
-    size: 2310
+    package_sha256: 31359fe0eafb09aa3a90bcd2a1b137e5a2c11498200e4ab7a0363b8d3ef1bd0d
+    size: 2312
     files:
       - path: SKILL.md
-        sha256: 47969fb5493a4b3a0ebff540df1d9ea2129237f9450c878bb0ea8a36b48cb545
+        sha256: 8f133948b16a4bc4a25ea44e17ffe1e93637005d7f99d0f310c02b106bed4a08
         size: 503
       - path: main.js
         sha256: 9cf0b3f0333292b45eb87da31d898d3776998d6f4762cbe0ab4bfed7f0172424
         size: 1750
-    url: artifacts/tools-datetime-relative-1.0.0.zip
+    url: https://github.com/droidharness/plugins/releases/download/v0.0.1/tools-datetime-relative-0.0.1.zip
   - id: tools/text-analyze
-    version: 1.0.0
+    version: 0.0.1
     name: 文本分析
     description: 统计一段文本的字符数、去空白字符数、单词数、中文字数、行数、UTF-8 字节数。
     kind: plugin
@@ -114,18 +114,18 @@ skills:
       features: []
     mediation: in-process
     min_client: 1.0.0
-    package_sha256: f3e3f3ec551769921011f4f4174ea3c3017ea7f07cd0b2844582fd385d82fb9f
-    size: 2234
+    package_sha256: 53f8d09af8bd51063f89e3589cd74d6ca26d929704e411d04038173437e44390
+    size: 2239
     files:
       - path: SKILL.md
-        sha256: a019d311ec8b4ea4bb7a626cc3c908ca97cd6c434b486db895e76807211af055
+        sha256: 85baca585d5eebb29eac41549caf1741a969b87bfb8290337e61a43237c6c667
         size: 553
       - path: main.js
         sha256: fab7bbaa55884f46067cb18df16ad196a81b0dafa7907e47c673c61e2b6baba6
         size: 1496
-    url: artifacts/tools-text-analyze-1.0.0.zip
+    url: https://github.com/droidharness/plugins/releases/download/v0.0.1/tools-text-analyze-0.0.1.zip
   - id: tools/text-transform
-    version: 1.0.0
+    version: 0.0.1
     name: 文本变换
     description: 文本变换：大小写、去首尾空白、按行去重、按行排序、反转、正则替换。
     kind: plugin
@@ -137,18 +137,18 @@ skills:
       features: []
     mediation: in-process
     min_client: 1.0.0
-    package_sha256: 6f6f7002e876a777e493bbd773edad83171cb2a66cb6d5effb845204736d1357
-    size: 2511
+    package_sha256: 5cb673fbcba0853bc95fe229a872ff8b219868a1b78c8c9e280ade7b13459ed4
+    size: 2507
     files:
       - path: SKILL.md
-        sha256: 00f2c701db62e969a3e288744f17f5f369ec8cfcfc329368837e1c1422cc87ea
+        sha256: 69ffc1308ab56b0fd8c991e935eb4837d907db5e3c696b90b2ac518cdff4abd8
         size: 792
       - path: main.js
         sha256: 4a113f7a2ce9bba44a0515bced8c4c36e2e2b616f8a4f42183f33922db0162bc
         size: 1976
-    url: artifacts/tools-text-transform-1.0.0.zip
+    url: https://github.com/droidharness/plugins/releases/download/v0.0.1/tools-text-transform-0.0.1.zip
   - id: tools/units
-    version: 1.0.0
+    version: 0.0.1
     name: 单位换算
     description: 单位换算（长度、重量、温度、数据量、时间）。例：3.5 英里等于多少公里、100°F 是多少°C。
     kind: plugin
@@ -160,13 +160,13 @@ skills:
       features: []
     mediation: in-process
     min_client: 1.0.0
-    package_sha256: fd22f018a410cb34124092bab08cdae6e76529661297d80831e3abec341cfd6e
-    size: 2819
+    package_sha256: 3a984a743a2a8b263dec4ccaae2ce2df2acd20893572a9ef63144e93d6039672
+    size: 2826
     files:
       - path: SKILL.md
-        sha256: 5c5c4c8870618ad5741398ac921e8b2cfb69ea642727237a0d82ff8801a2a50f
+        sha256: 68b1453c2cfabc9599e2321f21a166dab53133779b627291802562e189a37b36
         size: 797
       - path: main.js
         sha256: 7b7ecc9925c5a07f58e271a5096c1d61cba8291a9c8c5f9d0fab9afdc8499d15
         size: 2279
-    url: artifacts/tools-units-1.0.0.zip
+    url: https://github.com/droidharness/plugins/releases/download/v0.0.1/tools-units-0.0.1.zip
